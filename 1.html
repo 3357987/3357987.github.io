@@ -1,1 +1,163 @@
-<h1>xxxx</h1>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Blog</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #222;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 20px;
+    }
+
+    .post {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .post:hover {
+      transform: scale(1.01);
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .post h2 {
+      margin-bottom: 10px;
+    }
+
+    .sidebar {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>我的技术博客</h1>
+  <p>记录学习与成长 🚀</p>
+</header>
+
+<nav>
+  <a href="#">首页</a>
+  <a href="#">文章</a>
+  <a href="#">关于</a>
+</nav>
+
+<div class="container">
+
+  <div id="posts">
+    <!-- 文章列表 -->
+  </div>
+
+  <div class="sidebar">
+    <h3>个人信息</h3>
+    <p>安全研究员</p>
+    <hr><br>
+    <h3>分类</h3>
+    <ul>
+      <li>Web安全</li>
+      <li>Bug Bounty</li>
+      <li>编程</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 My Blog
+</footer>
+
+<script>
+  const posts = [
+    {
+      title: "XSS漏洞分析",
+      content: "今天学习了DOM XSS的利用方式..."
+    },
+    {
+      title: "XXE漏洞绕过",
+      content: "记录一次OOB XXE测试过程..."
+    },
+    {
+      title: "CORS漏洞",
+      content: "跨域资源共享配置错误导致的数据泄露..."
+    }
+  ];
+
+  const postContainer = document.getElementById("posts");
+
+  posts.forEach(post => {
+    const div = document.createElement("div");
+    div.className = "post";
+
+    div.innerHTML = `
+      <h2>${post.title}</h2>
+      <p>${post.content}</p>
+      <button onclick="alert('阅读更多')">Read More</button>
+    `;
+
+    postContainer.appendChild(div);
+  });
+</script>
+
+</body>
+</html>
